@@ -1,0 +1,41 @@
+# ============================================================
+# Phishing URL Detector — Dépendances de production
+# ============================================================
+#
+# Nécessaires pour :
+#   - extraire les 52 features URL-only (src/feature_extractor.py)
+#   - charger et utiliser le modèle (src/predict.py)
+#   - réentraîner le modèle (tools/retrain_url_only.py)
+#
+# Python : 3.12
+# ============================================================
+
+# --- Machine Learning ---
+numpy==2.5.2
+pandas==3.0.5
+scikit-learn==1.9.0
+joblib==1.5.3
+
+# --- Parsing d'URL ---
+tldextract==5.3.2
+
+# --- Legacy : pipeline HTML (79 features, non utilisé en prod) ---
+# Ces dépendances restent importées par src/feature_extractor.py
+# mais ne sont PLUS exécutées dans le pipeline URL-only (52 features).
+# Conservées pour compatibilité avec le pipeline legacy.
+requests==2.34.2
+beautifulsoup4==4.15.0
+
+# ============================================================
+# API (Membre 3) — service FastAPI
+# ============================================================
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.10.4
+
+# ============================================================
+# Dépendances optionnelles (à décommenter selon les besoins)
+# ============================================================
+#
+# --- Interface (Membre 4) ---
+# gradio==5.9.1
